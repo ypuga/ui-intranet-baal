@@ -26,7 +26,12 @@ const SeleccionTDC = ({onNext}) => {
                 const dataOfertas = resp.data;
                 if (dataOfertas.length > 0) {
                     if (dataOfertas.some(item => item.idProduct === 130)) {
-                        onNext();
+                        const resp2 = await dispatch(startCreateNewSolicitudCliente(value));
+                        if (resp2.status == 200 || resp2.status == 'OK') {
+                            onNext();
+                        } else {
+                            showToast(resp2.message, 'error', 'top-center');
+                        }
                     } else {
                         showToast('Este producto solo se puede solicitar con pre-autorización', 'warning', 'top-center');
                     }
