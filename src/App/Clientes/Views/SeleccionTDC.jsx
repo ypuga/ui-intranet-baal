@@ -1,21 +1,41 @@
 import { Box, Card, CardActionArea, CardContent, CardMedia, Grid2, Typography } from '@mui/material'
 import React from 'react'
 import { cardsData } from '../../../Data/SucursalesData';
-import { useDispatch } from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import { startCreateNewSolicitudCliente } from '../../../Store/Prospectos/Thunks';
 import useToast from '../../../Hooks/useToast';
+import {startObtenerOfertasClientes} from "../../../Store/Clientes/Thunks.js";
 
 const SeleccionTDC = ({onNext}) => {
 
     const dispatch = useDispatch();
+    const { cliente } = useSelector(state => state.clientes);
     const {showToast} = useToast();
 
     const handleSubmit = async (value) => {
-        const resp = await dispatch(startCreateNewSolicitudCliente(value));
-        if (resp.status == 200 || resp.status == 'OK') {
-            onNext();
+        if (value !== 130) {
+            const resp = await dispatch(startCreateNewSolicitudCliente(value));
+            if (resp.status == 200 || resp.status == 'OK') {
+                onNext();
+            } else {
+                showToast(resp.message, 'error', 'top-center');
+            }
         } else {
-            showToast(resp.message, 'error', 'top-center');
+            const resp = await dispatch(startObtenerOfertasClientes(cliente?.idClienteUnico));
+            if (resp.status == 200 || resp.status == 'OK') {
+                const dataOfertas = resp.data;
+                if (dataOfertas.length > 0) {
+                    if (dataOfertas.some(item => item.idProduct === 130)) {
+                        onNext();
+                    } else {
+                        showToast('Este producto solo se puede solicitar con pre-autorización', 'warning', 'top-center');
+                    }
+                } else {
+                    showToast('Este producto solo se puede solicitar con pre-autorización', 'warning', 'top-center');
+                }
+            } else {
+                showToast(resp.message, 'error', 'top-center');
+            }
         }
     }
 

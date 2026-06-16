@@ -133,7 +133,7 @@ export const cardsData = [
     ],
     "image": TDCPLATINUM,
     "altText": "Imagen de tarjeta BANCO ALAMEDA GOLD",
-    "disabled": true,
+    "disabled": false,
     "product": 'TDC PLATINUM',
     "idProducto": 130
   },
