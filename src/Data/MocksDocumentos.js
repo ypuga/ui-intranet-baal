@@ -1,6 +1,6 @@
 export const altaCuentaDocumentos = [
-    { scan: true, print: false, docToPrint: '', title: 'IDENTIFICACION OFICINAL ANVERSO' },
-    { scan: true, print: false, docToPrint: '', title: 'IDENTIFICACION OFICINAL REVERSO' },
+    { scan: true, print: false, docToPrint: '', title: 'IDENTIFICACION OFICIAL ANVERSO' },
+    { scan: true, print: false, docToPrint: '', title: 'IDENTIFICACION OFICIAL REVERSO' },
     { scan: true, print: true, docToPrint: '', title: 'CONTRATO DE CUENTA' },
     { scan: true, print: true, docToPrint: '', title: 'CONOCIMIENTO DEL CLIENTE' },
     { scan: true, print: true, docToPrint: '', title: 'AVISO DE PRIVACIDAD' },

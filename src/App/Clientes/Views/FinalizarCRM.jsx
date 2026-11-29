@@ -1,8 +1,38 @@
 import { Box, Button, Grid2, Typography } from '@mui/material'
 import bannerMoto from '../../../assets/CREDITO_MOTO.png'
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux';
+import useToast from '../../../Hooks/useToast';
+import { startCrearExpedienteYEnviarDocumentos } from '../../../Store/ExpedienteDigital/Thunks';
 
 const FinalizarCRM = () => {
+    const dispatch = useDispatch();
+    const { showToast } = useToast();
+    const idClienteUnico = useSelector(state => state?.clientes?.cliente?.idClienteUnico);
+    const expedienteIniciado = useRef(false);
+    const [guardandoExpediente, setGuardandoExpediente] = useState(true);
+
+    useEffect(() => {
+        if (expedienteIniciado.current) return;
+        expedienteIniciado.current = true;
+
+        const crearExpediente = async () => {
+            try {
+                const resp = await dispatch(startCrearExpedienteYEnviarDocumentos(idClienteUnico, 3));
+                if (resp?.status === 'OK' || (Number(resp?.status) >= 200 && Number(resp?.status) < 300)) {
+                    showToast('El expediente digital se guardó correctamente.', 'success', 'top-center');
+                } else {
+                    showToast(resp?.message || 'No fue posible crear o guardar el expediente digital.', 'error', 'top-center');
+                }
+            } catch (error) {
+                showToast(error?.message || 'No fue posible crear o guardar el expediente digital.', 'error', 'top-center');
+            } finally {
+                setGuardandoExpediente(false);
+            }
+        };
+
+        crearExpediente();
+    }, []);
 
     const handleSubmit = () =>{
         window.location.reload();
@@ -64,8 +94,8 @@ const FinalizarCRM = () => {
                 </Typography>
             </Box>
             <Box display={"flex"} justifyContent={"flex-end"}>
-                <Button color='success' size='large' variant='contained' onClick={handleSubmit}>
-                    FINALIZAR
+                <Button color='success' size='large' variant='contained' onClick={handleSubmit} disabled={guardandoExpediente}>
+                    {guardandoExpediente ? 'GUARDANDO EXPEDIENTE...' : 'FINALIZAR'}
                 </Button>
             </Box>
         </Box>

@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react'
 import useToast from '../../../Hooks/useToast';
 import { useDispatch, useSelector } from 'react-redux';
 import { startAlataCuenta, startAsignarTarjetaDebito } from '../../../Store/Clientes/Thunks';
+import { startCrearExpedienteYEnviarDocumentos } from '../../../Store/ExpedienteDigital/Thunks';
 
 
 const AltaCuenta = () => {
@@ -19,8 +20,8 @@ const AltaCuenta = () => {
 
     useEffect(() => {
         const timer = setTimeout(async () => {
-            setShow(false);
             await altaCuentaCliente(cliente?.idClienteUnico);
+            setShow(false);
         }, 10000);
         return () => {
             clearTimeout(timer);
@@ -29,10 +30,14 @@ const AltaCuenta = () => {
 
         const altaCuentaCliente = async (idClienteUnico) => {
             const resp = await dispatch(startAlataCuenta(idClienteUnico));
-            if (resp.status == 'OK', resp.status == 200) {
+            if (resp?.status === 'OK' || resp?.status === 200) {
                 showToast('La cuenta ha sido activada exitosamente!!!', 'success', 'top-center');
+                const expedienteResp = await dispatch(startCrearExpedienteYEnviarDocumentos(idClienteUnico, 2));
+                if (expedienteResp?.status !== 'OK' && !(Number(expedienteResp?.status) >= 200 && Number(expedienteResp?.status) < 300)) {
+                    showToast(expedienteResp?.message || 'No fue posible crear o guardar el expediente digital.', 'error', 'top-center');
+                }
             } else {
-                showToast(resp.message, 'error', 'top-center');
+                showToast(resp?.message || 'No fue posible activar la cuenta.', 'error', 'top-center');
             }
         }
 

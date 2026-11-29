@@ -5,6 +5,7 @@ import useToast from '../../../Hooks/useToast';
 import { useDispatch, useSelector } from 'react-redux';
 import {startEnviarSolicitudCredito, startNextStep, startUpdateStatusSolicitud} from '../../../Store/Prospectos/Thunks';
 import { startAsignarTarjetaCreditoIdCredito, startObtenerCreditosCliente, strartObtenerCuentasCliente } from '../../../Store/Clientes/Thunks';
+import { startCrearExpedienteYEnviarDocumentos } from '../../../Store/ExpedienteDigital/Thunks';
 
 const EnvioSolicitudCredito = ({ onNext }) => {
 
@@ -15,12 +16,16 @@ const EnvioSolicitudCredito = ({ onNext }) => {
     const [tarjeta, settarjeta] = useState();
     const { showToast } = useToast();
     const { solicitud } = useSelector(state => state.prospectos);
+    const { cliente } = useSelector(state => state.clientes);
     const dispatch = useDispatch();
 
     useEffect(() => {
         const timer = setTimeout(async () => {
-            setShow(false);
-            await sendSolicitudCredito();
+            try {
+                await sendSolicitudCredito();
+            } finally {
+                setShow(false);
+            }
         }, 18000);
         return () => {
             clearTimeout(timer);
@@ -36,6 +41,10 @@ const EnvioSolicitudCredito = ({ onNext }) => {
         const resp = await dispatch(startEnviarSolicitudCredito());
         if (resp?.status === 'OK' || resp?.status === 200) {
             showToast('La solicitud de tarjeta ha sido enviada correctamente.', 'success', 'top-center');
+            const expedienteResp = await dispatch(startCrearExpedienteYEnviarDocumentos(cliente?.idClienteUnico, 3));
+            if (expedienteResp?.status !== 'OK' && !(Number(expedienteResp?.status) >= 200 && Number(expedienteResp?.status) < 300)) {
+                showToast(expedienteResp?.message || 'No fue posible crear o guardar el expediente digital.', 'error', 'top-center');
+            }
             setstatusSolicitud({ status: resp?.data?.status, folio: resp?.data?.id });
             if (resp?.data?.status === 'FINALIZADO') {
                 const creditosCliente = await dispatch(startObtenerCreditosCliente(resp?.data?.idClienteUnico));

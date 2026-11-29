@@ -69,9 +69,9 @@ const DocumentsProgressManual = ({onNext, documents}) => {
                         >
                             {currentStep <= index?
                             <>
-                            {doc.title == 'IDENTIFICACION OFICINAL ANVERSO' ?
+                            {doc.title == 'IDENTIFICACION OFICIAL ANVERSO' ?
                             <img src={IneAnverso} style={{width: '80px', height: '50px'}}/>
-                            : doc.title == 'IDENTIFICACION OFICINAL REVERSO' ?
+                            : doc.title == 'IDENTIFICACION OFICIAL REVERSO' ?
                             <img src={IneReverso} style={{width: '80px', height: '50px'}}/>
                             :
                             <InsertDriveFileIcon sx={{ width: '50px', height: '50px', color:'#0c82cf' }} />

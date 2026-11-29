@@ -3,10 +3,9 @@ import { Box, IconButton } from '@mui/material';
 import { ArrowBackIos, ArrowForwardIos } from '@mui/icons-material';
 
 const images = [
-  'https://www.bancoazteca.com.mx/content/dam/azteca/empresas/home/230626/fortalecer.jpg',
-  'https://www.bancoazteca.com.mx/content/dam/azteca/home/250513/HOME-promociones-prestamo.webp',
-  'https://www.banamex.com/assets/home/img/desktop/hero-image-SeguroViaje-pareja-mujeres-alberca.jpg',
-  'https://www.banamex.com/assets/home/img/desktop/hero-image-lacomer-mama-hija-super.jpg'
+    'src/assets/Tarjeta Alameda_ Beneficios que Brillan.png',
+    'src/assets/Cambia tu nómina a Banco Alameda.png',
+    'src/assets/Inversión Alameda_ Haz crecer tu dinero.png'
 ];
 
 const CarouselHome = () => {

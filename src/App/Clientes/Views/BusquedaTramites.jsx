@@ -87,7 +87,15 @@ const BusquedaTramites = ({ onNext, product }) => {
                             <Typography variant="body2" color="text.secondary">
                                 Fecha evaluación:
                             </Typography>
-                            <Typography>{evaluacion?.fechaSolicitud || '-'}</Typography>
+                            <Typography>
+                                {evaluacion?.fechaSolicitud
+                                    ? new Date(evaluacion.fechaSolicitud).toLocaleDateString('es-MX', {
+                                        day: '2-digit',
+                                        month: '2-digit',
+                                        year: 'numeric',
+                                    })
+                                    : '-'}
+                            </Typography>
                         </Grid>
                         <Grid item xs={12} sm={6}>
                             <Typography variant="body2" color="text.secondary">

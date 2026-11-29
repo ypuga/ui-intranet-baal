@@ -6,17 +6,12 @@ import { createTheme } from '@mui/material/styles';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import TwoWheelerIcon from '@mui/icons-material/TwoWheeler';
 import AssuredWorkloadIcon from '@mui/icons-material/AssuredWorkload';
-import LocalOfferIcon from '@mui/icons-material/LocalOffer';
-import LayersIcon from '@mui/icons-material/Layers';
 import { AppProvider } from '@toolpad/core/AppProvider';
 import { DashboardLayout } from '@toolpad/core/DashboardLayout';
-import UserInfo from './UserInfo';
 import SavingsIcon from '@mui/icons-material/Savings';
-import { useNavigate, useLocation } from 'react-router-dom'; // Importar useLocation
-import { AccountBalanceWallet, AddCard, ChecklistRtl, CreditCard, ExitToApp, History, LocalMall, Money, ShoppingBasket } from '@mui/icons-material';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { AccountBalanceWallet, AddCard, ChecklistRtl, CreditCard, Money } from '@mui/icons-material';
 import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
-import { Avatar, Button, Card } from '@mui/material';
-import LogOutComponent from './LogOutComponent';
 import { useDispatch, useSelector } from 'react-redux';
 import { logOutApp } from '../../../Store/Authetication/Thunks';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
@@ -25,7 +20,7 @@ import PersonSearchIcon from '@mui/icons-material/PersonSearch';
 const NAVIGATION = [
   {
     segment: 'home',
-    title: 'INICIO',
+    title: 'Inicio',
     icon: <DashboardIcon />,
   },
   {
@@ -34,7 +29,7 @@ const NAVIGATION = [
   },
   {
     segment: 'prospectos/altaCliente',
-    title: 'Alta Cliente',
+    title: 'Alta de cliente',
     icon: <AssuredWorkloadIcon />,
   },
   {
@@ -56,39 +51,39 @@ const NAVIGATION = [
       },
       {
         segment: 'tdc',
-        title: 'Tarjeta de Credito',
+        title: 'Tarjeta de crédito',
         icon: <CreditCard />,
       },
       {
         segment: 'crp',
-        title: 'Credito Personal',
+        title: 'Crédito personal',
         icon: <Money />,
       },
       {
         segment: 'crm',
-        title: 'Credito Moto',
+        title: 'Crédito moto',
         icon: <TwoWheelerIcon />,
       },
       {
         segment: 'portabilidad-nomina',
-        title: 'Portabilidad de Nomina',
+        title: 'Portabilidad de nómina',
         icon: <RequestQuoteIcon />,
       },
     ],
   },
   {
     segment: 'finalizar',
-    title: 'Finalizar tramites',
+    title: 'Finalizar trámites',
     icon: <AssignmentTurnedInIcon />,
     children: [
       {
         segment: 'tdc',
-        title: 'Tarjeta de Credito',
+        title: 'Tarjeta de crédito',
         icon: <AddCard />,
       },
       {
         segment: 'crm',
-        title: 'Credito Moto',
+        title: 'Crédito moto',
         icon: <TwoWheelerIcon />,
       },
     ]
@@ -102,13 +97,21 @@ const NAVIGATION = [
   },
   {
     segment: 'ejecutivo/cartera',
-    title: 'Cartera de Clientes',
+    title: 'Cartera de clientes',
     icon: <AccountBalanceWallet />,
   },
   {
     segment: 'ejecutivo/clientes',
-    title: 'Buscador de Clientes',
+    title: 'Buscador de clientes',
     icon: <PersonSearchIcon />,
+  },
+];
+
+const PROMOTOR_CREDITOS_NAVIGATION = [
+  {
+    segment: 'clientes/solicitar/tdc',
+    title: 'Solicitud de tarjeta de crédito',
+    icon: <CreditCard />,
   },
 ];
 
@@ -116,14 +119,102 @@ const demoTheme = createTheme({
   cssVariables: {
     colorSchemeSelector: 'data-toolpad-color-scheme',
   },
-  colorSchemes: { light: true, dark: true },
+  colorSchemes: {
+    light: {
+      palette: {
+        primary: { main: '#1769AA', dark: '#0E4F83', light: '#E6F2FC', contrastText: '#FFFFFF' },
+        secondary: { main: '#008C83', dark: '#006B64', light: '#E0F4F1', contrastText: '#FFFFFF' },
+        background: { default: '#F4F7FB', paper: '#FFFFFF' },
+      },
+    },
+    dark: {
+      palette: {
+        primary: { main: '#83BDF2', dark: '#B9DAF7', light: '#193B57', contrastText: '#102337' },
+        secondary: { main: '#69C8BB', dark: '#9ADDD4', light: '#153B38', contrastText: '#102522' },
+        background: { default: '#101923', paper: '#17232F' },
+      },
+    },
+  },
+  shape: { borderRadius: 12 },
+  typography: {
+    fontFamily: 'Inter, Roboto, "Helvetica Neue", Arial, sans-serif',
+    h6: { fontWeight: 700, letterSpacing: '-0.02em' },
+    button: { fontWeight: 600, textTransform: 'none' },
+  },
   breakpoints: {
     values: {
       xs: 0,
       sm: 600,
-      md: 600,
-      lg: 1200,
-      xl: 1536,
+      md: 1440,
+      lg: 1600,
+      xl: 1920,
+    },
+  },
+  components: {
+    MuiAppBar: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          backgroundColor: theme.vars.palette.background.paper,
+          borderColor: theme.vars.palette.divider,
+          backdropFilter: 'blur(14px)',
+        }),
+      },
+    },
+    MuiToolbar: {
+      styleOverrides: {
+        root: { minHeight: 68 },
+      },
+    },
+    MuiDrawer: {
+      styleOverrides: {
+        paper: ({ theme }) => ({
+          backgroundColor: theme.vars.palette.background.paper,
+          backgroundImage: 'none',
+          borderColor: theme.vars.palette.divider,
+        }),
+      },
+    },
+    MuiListItemButton: {
+      styleOverrides: {
+        root: {
+          borderRadius: 12,
+          marginBlock: 3,
+          paddingBlock: 10,
+          transition: 'background-color 160ms ease, color 160ms ease',
+          '&:hover': { backgroundColor: 'var(--mui-palette-action-hover)' },
+          '&.Mui-selected': {
+            backgroundColor: 'var(--mui-palette-primary-light)',
+            '&:hover': { backgroundColor: 'var(--mui-palette-primary-light)' },
+          },
+        },
+      },
+    },
+    MuiListItemIcon: {
+      styleOverrides: {
+        root: { minWidth: 42 },
+      },
+    },
+    MuiListSubheader: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          color: theme.vars.palette.text.secondary,
+          fontSize: '0.72rem',
+          fontWeight: 700,
+          letterSpacing: '0.08em',
+          lineHeight: 2.4,
+          textTransform: 'uppercase',
+        }),
+      },
+    },
+    MuiButton: {
+      styleOverrides: {
+        root: { borderRadius: 10 },
+      },
+    },
+    MuiPaper: {
+      styleOverrides: {
+        root: { backgroundImage: 'none' },
+      },
     },
   },
 });
@@ -149,6 +240,19 @@ function DashboardLayoutBasic({ window, children }) {
   const { titleName, profile } = useSelector(state => state.sistema);
   const navigate = useNavigate();
   const location = useLocation();
+  const navigation = React.useMemo(() => {
+    const normalizedProfile = String(profile || '').trim().toUpperCase();
+
+    if (normalizedProfile === 'PROMOTOR_CREDITOS') {
+      return PROMOTOR_CREDITOS_NAVIGATION;
+    }
+
+    if (normalizedProfile === 'EJECUTIVO_CUENTA' || normalizedProfile === 'GERENTE_SUCURSAL') {
+      return NAVIGATION;
+    }
+
+    return [];
+  }, [profile]);
 
   React.useEffect(() => {
     setPathname(location.pathname);
@@ -167,7 +271,7 @@ function DashboardLayoutBasic({ window, children }) {
       setSession({
         user: {
           name: titleName,
-          email: profile,
+          email: profile.replace('_',' '),
         },
       });
     }
@@ -204,16 +308,38 @@ function DashboardLayoutBasic({ window, children }) {
     <AppProvider
       session={session}
       authentication={authentication}
-      navigation={NAVIGATION}
+      navigation={navigation}
       router={router}
       theme={demoTheme}
       window={demoWindow}
       branding={{
-        logo: <img src={logoBow} alt="Logo" />,
+        logo: <Box component="img" src={logoBow} alt="Banco Alameda" sx={{ display: 'block', height: 34, width: 'auto', objectFit: 'contain' }} />,
         title: '',
       }}
     >
-      <DashboardLayout>
+      <DashboardLayout
+        slotProps={{
+          toolbarAccount: {
+            localeText: {
+              signInLabel: 'Iniciar sesión',
+              signOutLabel: 'Cerrar sesión',
+            },
+            slotProps: {
+              iconButton: {
+                sx: {
+                  border: '1px solid var(--mui-palette-divider)',
+                  transition: 'transform 160ms ease, box-shadow 160ms ease',
+                  '&:hover': { transform: 'translateY(-1px)', boxShadow: 2 },
+                },
+              },
+              signOutButton: {
+                color: 'error',
+                sx: { borderRadius: 2, px: 2, textTransform: 'none' },
+              },
+            },
+          },
+        }}
+      >
         {children ? children : <DemoPageContent pathname={pathname} />}
       </DashboardLayout>
     </AppProvider>

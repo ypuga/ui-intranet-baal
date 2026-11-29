@@ -1,12 +1,41 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Box, Typography, Button, Paper, Stack, Divider } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { startCrearExpedienteYEnviarDocumentos } from '../../../Store/ExpedienteDigital/Thunks';
+import useToast from '../../../Hooks/useToast';
 
 const AltaPortabilidadNominaView = ({ onNext }) => {
 
     const folio = useSelector(state => state?.clientes?.folioPortabilidad);
+    const idClienteUnico = useSelector(state => state?.clientes?.cliente?.idClienteUnico);
+    const dispatch = useDispatch();
+    const { showToast } = useToast();
+    const expedienteIniciado = useRef(false);
+    const [guardandoExpediente, setGuardandoExpediente] = useState(true);
+
+    useEffect(() => {
+        if (expedienteIniciado.current) return;
+        expedienteIniciado.current = true;
+
+        const crearExpediente = async () => {
+            try {
+                const resp = await dispatch(startCrearExpedienteYEnviarDocumentos(idClienteUnico, 3));
+                if (resp?.status === 'OK' || (Number(resp?.status) >= 200 && Number(resp?.status) < 300)) {
+                    showToast('El expediente digital se guardó correctamente.', 'success', 'top-center');
+                } else {
+                    showToast(resp?.message || 'No fue posible crear o guardar el expediente digital.', 'error', 'top-center');
+                }
+            } catch (error) {
+                showToast(error?.message || 'No fue posible crear o guardar el expediente digital.', 'error', 'top-center');
+            } finally {
+                setGuardandoExpediente(false);
+            }
+        };
+
+        crearExpediente();
+    }, []);
 
     const copiarFolio = () => {
         if (folio) {
@@ -109,6 +138,7 @@ const AltaPortabilidadNominaView = ({ onNext }) => {
                     variant="contained"
                     size="large"
                     onClick={()=>window.location.reload()}
+                    disabled={guardandoExpediente}
                     sx={{
                         borderRadius: 3,
                         py: 1.5,
@@ -121,7 +151,7 @@ const AltaPortabilidadNominaView = ({ onNext }) => {
                         }
                     }}
                 >
-                    Continuar
+                    {guardandoExpediente ? 'Guardando expediente...' : 'Continuar'}
                 </Button>
 
             </Paper>

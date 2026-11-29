@@ -9,7 +9,6 @@ import { SeleccionCuentaClienteView } from '../Views/SeleccionCuentaClienteView'
 import AltaKyC from '../../Global/Views/AltaKyC';
 import AltaBeneficiarios from '../../Global/Views/AltaBeneficiarios';
 import DocumentsProgress from '../../Global/Views/AltaDocumentacion';
-import { altaCuentaDocumentos } from '../../../Data/MocksDocumentos';
 import AltaCuenta from '../Views/AltaCuenta';
 import AltaBanqueroPersonal from '../../Global/VIews/AltaBanqueroPersonal';
 
@@ -66,7 +65,7 @@ const AltaCuentaClientesPage = () => {
             <AltaBeneficiarios onNext={handleNext} onBack={handleBack}/>
           )}
           {activeStep === 6 && (
-            <DocumentsProgress onNext={handleNext} documents={altaCuentaDocumentos} onBack={handleBack}/>
+            <DocumentsProgress onNext={handleNext} onBack={handleBack}/>
           )}
           {activeStep === 7 && (
             <AltaCuenta onNext={handleNext}/>

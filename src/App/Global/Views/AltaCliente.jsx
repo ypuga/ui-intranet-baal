@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react'
 import useToast from '../../../Hooks/useToast';
 import { useDispatch, useSelector } from 'react-redux';
 import { startAlataCuenta, startAltaCliente, startAsignarTarjetaDebito } from '../../../Store/Clientes/Thunks';
+import { startCrearExpedienteYEnviarDocumentos } from '../../../Store/ExpedienteDigital/Thunks';
 
 
 const AltaCliente = ({ onNext }) => {
@@ -24,13 +25,27 @@ const AltaCliente = ({ onNext }) => {
         }
 
         const timer = setTimeout(async () => {
-            setShow(false);
+            try {
+                const clienteResp = await altaCliente();
+                if (clienteResp?.status === 200 || clienteResp?.status === 'OK') {
+                    const idClienteUnico = clienteResp?.data?.idClienteUnico;
+                    if (idClienteUnico) {
+                        const expedienteResp = await dispatch(startCrearExpedienteYEnviarDocumentos(idClienteUnico));
+                        if (expedienteResp?.status !== 'OK' && !(Number(expedienteResp?.status) >= 200 && Number(expedienteResp?.status) < 300)) {
+                            showToast(expedienteResp?.message || 'No fue posible crear o guardar el expediente digital.', 'error', 'top-center');
+                        }
+                    } else {
+                        showToast('El alta del cliente no devolvió un ID de Cliente Único para crear el expediente.', 'error', 'top-center');
+                    }
 
-            const clienteResp = await altaCliente();
-            if (clienteResp?.status === 200 || clienteResp?.status === 'OK') {
-                if (personalData.producto !== 'CLIENTE UNICO' || personalData?.nombreProducto !== 'CLIENTE UNICO') {
-                    await altaCuentaCliente(clienteResp?.data?.idClienteUnico);
+                    if (idClienteUnico && (personalData.producto !== 'CLIENTE UNICO' || personalData?.nombreProducto !== 'CLIENTE UNICO')) {
+                        await altaCuentaCliente(idClienteUnico);
+                    }
                 }
+            } catch (error) {
+                showToast(error?.message || 'Ocurrió un error durante el alta del expediente digital.', 'error', 'top-center');
+            } finally {
+                setShow(false);
             }
         }, 10000);
 

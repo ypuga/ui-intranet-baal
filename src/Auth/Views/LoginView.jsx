@@ -67,7 +67,7 @@ const LoginView = () => {
       >
         <Typography component={"h1"}>INGRESAR</Typography>
       </Box>
-      <Divider />
+      <Divider sx={{ borderColor: '#CBD5E1' }} />
       <Box marginTop={"10px"} width={"100%"}>
         <Formik
           initialValues={initialValues}
@@ -95,6 +95,7 @@ const LoginView = () => {
                     id="username"
                     name="username" 
                     label="Usuario"
+                    sx={{ backgroundColor: '#FFFFFF', '& .MuiOutlinedInput-notchedOutline': { borderColor: '#CBD5E1' } }}
                   />
                   <ErrorMessage name="username" component="div" style={{ color: 'red', fontFamily: 'Arial' }} />
                 </FormControl>
@@ -118,6 +119,7 @@ const LoginView = () => {
                       </InputAdornment>
                     }
                     label="Contraseña"
+                    sx={{ backgroundColor: '#FFFFFF', '& .MuiOutlinedInput-notchedOutline': { borderColor: '#CBD5E1' } }}
                   />
                   <ErrorMessage name="password" component="div" style={{ color: 'red', fontFamily: 'Arial' }} />
                 </FormControl>
@@ -133,7 +135,7 @@ const LoginView = () => {
                 }}
               >
                 <Stack spacing={2}>
-                  <Button color='success' size='large' type="submit" disabled={isSubmitting} variant='outlined'>
+                  <Button color='primary' size='large' type="submit" disabled={isSubmitting} variant='outlined'>
                     INGRESAR
                   </Button>
                   {isSubmitting && (

@@ -213,6 +213,68 @@ const getDocumentacion = async (idSolicitud) => {
     }
 }
 
+const getIdentificacionCliente = async (idClienteUnico) => {
+    try {
+        const resp = await axios.get(
+            `${ApiEndpoints.SOLICITUDES.GET_IDENTIFICACION_CLIENTE}${encodeURIComponent(idClienteUnico)}`
+        );
+        return {
+            status: resp?.data?.statusCode ?? resp.status,
+            message: resp?.data?.message ?? resp.message,
+            data: resp?.data?.response ?? [],
+        };
+    } catch (error) {
+        return {
+            status: error.response?.status || 500,
+            message: error.response?.data?.message || error.message || 'Error al consultar la identificación oficial',
+            data: [],
+        };
+    }
+}
+
+const createNewExpediente = async (idClienteUnico, idExpediente) => {
+    try {
+        const resp = await axios.post(
+            `${ApiEndpoints.SOLICITUDES.NEW_EXPEDIENTE}${encodeURIComponent(idClienteUnico)}`,
+            null,
+            { params: { expediente: idExpediente } }
+        );
+        return {
+            status: resp?.data?.statusCode ?? resp.status,
+            message: resp?.data?.message ?? resp.message,
+            data: resp?.data?.response ?? resp.data
+        };
+    } catch (error) {
+        return {
+            status: error.response?.status || 500,
+            data: error.response?.data || '',
+            message: error.response?.data?.message || error.message || 'Error desconocido al crear el expediente'
+        };
+    }
+}
+
+const saveDocumentacion = async (data) => {
+    try {
+        const resp = await axios.post(ApiEndpoints.SOLICITUDES.SAVE_DOCUMENTATION, data, {
+            headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+            },
+        });
+        return {
+            status: resp?.data?.statusCode ?? resp.status,
+            message: resp?.data?.message ?? resp.message,
+            data: resp?.data?.response ?? resp.data
+        };
+    } catch (error) {
+        return {
+            status: error.response?.status || 500,
+            data: error.response?.data || '',
+            message: error.response?.data?.message || error.message || 'Error desconocido al guardar la documentación'
+        };
+    }
+}
+
 const saveBuroCredito = async (idSolicitud, data) => {
     try {
         const resp = await axios.post(`${ApiEndpoints.SOLICITUDES.SAVE_BURO_CREDITO}${idSolicitud}`, data);
@@ -370,5 +432,6 @@ export default {
     createNewSolicitud, next, savePersonalData, savePersonalBanking, saveContactInfo,
     certificaContacto, saveDomicilio, altaKyc, saveFiscalData, saveBeneficiarios, getDocumentacion,
     saveBuroCredito, saveReferencias, altaSolicitudCredito, delteSolicitud, retomarSolicitud,
-    obtenerSolicitud, updateEstatuSolicitud, getPersonalDataProspecto
+    obtenerSolicitud, updateEstatuSolicitud, getPersonalDataProspecto, getIdentificacionCliente,
+    createNewExpediente, saveDocumentacion
 };

@@ -40,7 +40,7 @@ export const startGetCurpInfo = (curp) => {
                         resp.Sexo === 'Hombre' ? 'MASCULINO' :
                             resp.Sexo === 'Mujer' ? 'FEMENINO' :
                                 'NO BINARIO',
-                    estadoNacimiento: resp.EntidadNacimiento.toUpperCase(),
+                    estadoNacimiento: resp.EntidadNacimiento?.trim().toUpperCase() || '',
                     rfc: '',
                     isValid: true
                 };

@@ -3,6 +3,7 @@ import { authenticationSlice } from "./Authetication/Authentication";
 import { dataSlice } from "./Datos/Datos";
 import { prospectosSlice } from "./Prospectos/Prospectos";
 import { clientesSlice } from "./Clientes/Clientes";
+import { expedienteDigitalSlice } from "./ExpedienteDigital/ExpedienteDigital";
 
 
 const store = configureStore({
@@ -11,6 +12,7 @@ const store = configureStore({
       data: dataSlice.reducer,
       prospectos: prospectosSlice.reducer,
       clientes: clientesSlice.reducer,
+      expedienteDigital: expedienteDigitalSlice.reducer,
     },
   });
   

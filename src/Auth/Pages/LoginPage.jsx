@@ -1,25 +1,24 @@
-import { Box } from '@mui/material';
+import { Box, CssBaseline } from '@mui/material';
 import React from 'react';
 import HeaderLogin from '../Components/HeaderLogin';
 import LoginView from '../Views/LoginView';
+import LoginBackground from '../../assets/LoginBackground.png';
 
 const LoginPage = () => {
   return (
-    <Box
-      sx={{
-        width: '99%',
-        height: '100vh',
-        maxHeight: '97vh',
-        padding: '10px',
-        backgroundImage: `url(https://www.beaware360.com/wp-content/uploads/2023/12/gestion-de-relaciones-con-el-cliente.webp)`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-      }}
-    >
+    <>
+      <CssBaseline />
       <Box
         sx={{
-          padding: '-30px',
+          width: '100%',
+          minHeight: '100vh',
+          boxSizing: 'border-box',
+          backgroundImage: `url(${LoginBackground})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          display: 'flex',
+          alignItems: 'center',
         }}
       >
         <Box
@@ -40,7 +39,7 @@ const LoginPage = () => {
           </Box>
         </Box>
       </Box>
-    </Box>
+    </>
   );
 };
 

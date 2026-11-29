@@ -16,6 +16,30 @@ import IDProductosUtil from '../../../Utils/IDProductosUtil';
 import { startResetAuthState } from '../../../Store/Clientes/Thunks';
 import { setSolicitud } from '../../../Store/Prospectos/Prospectos';
 
+const normalizeStateName = (stateName) => String(stateName || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toUpperCase()
+    .replace(/\s+/g, ' ');
+
+const resolveStateOption = (stateName) => {
+    const normalizedName = normalizeStateName(stateName);
+    if (!normalizedName) return '';
+
+    const stateAliases = {
+        'MICHOACAN DE OCAMPO': 'MICHOACÁN',
+        'COAHUILA DE ZARAGOZA': 'COAHUILA',
+        'VERACRUZ DE IGNACIO DE LA LLAVE': 'VERACRUZ',
+        'MEXICO': 'ESTADO DE MÉXICO',
+        'DISTRITO FEDERAL': 'CIUDAD DE MÉXICO',
+    };
+    const alias = stateAliases[normalizedName];
+    if (alias) return alias;
+
+    return estadosMexico.find((state) => normalizeStateName(state) === normalizedName) || '';
+};
+
 const AltaPersonalData = ({ onNext, actualStep }) => {
     const { isLoading, startLoading, stopLoading } = useLoading();
     const [open, setOpen] = useState(false);
@@ -88,7 +112,8 @@ const AltaPersonalData = ({ onNext, actualStep }) => {
         startLoading();
         try {
             const resp = await dispatch(startGetCurpInfo(values?.curp));
-            setpersonalInfoCurp(resp);
+            const estadoNacimiento = resolveStateOption(resp?.estadoNacimiento);
+            setpersonalInfoCurp({ ...resp, estadoNacimiento });
 
             if (resp?.isValid) {
                 setisCurpValidate(true);
@@ -98,7 +123,7 @@ const AltaPersonalData = ({ onNext, actualStep }) => {
                     segundoNombre: resp.segundoNombre || '',
                     apellidoPaterno: resp.apellidoPaterno || '',
                     apellidoMaterno: resp.apellidoMaterno || '',
-                    estadoNacimiento: resp.estadoNacimiento || '',
+                    estadoNacimiento,
                     fechaNacimiento: resp.fechaNacimiento || '',
                     genero: resp.genero || '',
                 }));
@@ -142,7 +167,7 @@ const AltaPersonalData = ({ onNext, actualStep }) => {
                     validationSchema={validationSchema}
                     onSubmit={handleSubmit}
                 >
-                    {({ values, handleChange, handleSubmit, isValid, dirty, setValues }) => (
+                    {({ values, handleChange, handleSubmit, isValid, dirty, setValues, setFieldValue }) => (
                         <>
                             <form onSubmit={handleSubmit}>
                                 <Grid2 container rowSpacing={1} columnSpacing={{ xs: 1, sm: 2, md: 3 }}>
@@ -282,11 +307,11 @@ const AltaPersonalData = ({ onNext, actualStep }) => {
                                         <Grid2 container rowSpacing={1} mt={2} columnSpacing={{ xs: 1, sm: 2, md: 3 }}>
                                             <Grid2 size={6}>
                                                 <SingleSelect
-                                                    disabled={values.estadoNacimiento !== ''}
+                                                    disabled={Boolean(personalInfoCurp.estadoNacimiento)}
                                                     value={personalInfoCurp.isValid ? values.estadoNacimiento : ''}
                                                     values={estadosMexico}
                                                     placeholder="Estado de Nacimiento"
-                                                    onChange={handleChange('estadoNacimiento')}
+                                                    onChange={(estado) => setFieldValue('estadoNacimiento', estado)}
                                                 />
                                             </Grid2>
                                             <Grid2 size={6}>
