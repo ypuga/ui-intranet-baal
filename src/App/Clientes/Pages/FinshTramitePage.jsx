@@ -8,7 +8,7 @@ import BiometriaCliente from '../../Global/Views/BiometriaCliente';
 import AltaTdc from '../Views/AltaTdc';
 import { finishTdc } from '../../../Data/FinishTramitesData';
 import DocumentsProgress from '../../Global/Views/AltaDocumentacion';
-import { altaTDC } from '../../../Data/MocksDocumentos';
+import {altaTDC, altaTDCDocumentos} from '../../../Data/MocksDocumentos';
 
 const FinshTramitePage = () => {
     const [activeStep, setActiveStep] = useState(0);
@@ -50,7 +50,7 @@ const FinshTramitePage = () => {
                         <BiometriaCliente onNext={handleNext} handleStep={handleStep} />
                     )}
                     {activeStep === 2 && (
-                        <DocumentsProgress onNext={handleNext} documents={altaTDC} />
+                        <DocumentsProgress onNext={handleNext} documents={altaTDCDocumentos} />
                     )}
                     {activeStep === 3 && (
                         <AltaTdc />

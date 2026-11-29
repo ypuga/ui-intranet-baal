@@ -6,7 +6,6 @@ export const tdcSteps = [
     { label: 'Buro de Credito', description: 'Captura de formato de consulta de buro de credito' },
     { label: 'CONOCIMIENTO DEL CLIENTE', description: 'KYC Cobranza clientes' },
     { label: 'REFERENCIAS PERSONALES', description: 'Referencias del Cliente' },
-    { label: 'DOCUMENTACION DEL CLIENTE', description: 'Impresión y digitalización de los documentos del cliente' },
     { label: 'Envio de solicitud', description: 'Envio de la solicitud del cliente' },
 ]
 
@@ -106,4 +105,17 @@ export const cancelacionCuenta = [
     { label: 'Biometria', description: 'Captura de biometria del cliente' },
     { label: 'DOCUMENTACION', description: 'Impresión y digitalización de los documentos del cliente' },
     { label: 'Cancelacion', description: 'Finalización de tramite' },
+];
+
+export const solicitudCreditosPromotores = [
+    { label: 'DATOS PERSONALES', description: 'Información personal del cliente' },
+    { label: 'BANQUERO PERSONAL', description: 'Información del banquero' },
+    { label: 'MEDIOS DE CONTACTO', description: 'Certificación de medios de contacto' },
+    { label: 'DOMICILIO', description: 'Domicilio del cliente' },
+    { label: 'CAPTURA IDENTIFICACION', description: 'Captura de la INE del cliente' },
+    { label: 'Buro de Credito', description: 'Captura de formato de consulta de buro de credito' },
+    { label: 'CONOCIMIENTO DEL CLIENTE', description: 'KYC Cobranza clientes' },
+    { label: 'REFERENCIAS PERSONALES', description: 'Referencias del Cliente' },
+    { label: 'FIRMA DE CONTRATO', description: 'Firma de contrato' },
+    { label: 'Envio solicitud', description: 'Envio de la solicitud de credito' },
 ];

@@ -114,9 +114,14 @@ const PROMOTOR_CREDITOS_NAVIGATION = [
     icon: <DashboardIcon />,
   },
   {
-    segment: 'clientes/solicitar/tdc',
+    segment: 'prospectos/prospectos',
     title: 'Solicitud de tarjeta de crédito',
     icon: <CreditCard />,
+  },
+  {
+    segment: 'ejecutivo/cartera',
+    title: 'Cartera de clientes',
+    icon: <AccountBalanceWallet />,
   },
   {
     segment: 'ejecutivo/clientes',

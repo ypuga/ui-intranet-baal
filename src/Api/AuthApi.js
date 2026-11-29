@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const PATH = "http://localhost:8088/Auth/login";
+const PATH = "http://192.168.5.179:8088/Auth/login";
 
 const login = async (data) => {
     try {

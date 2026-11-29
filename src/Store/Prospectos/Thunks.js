@@ -166,17 +166,28 @@ export const startRetomarSolicitud = (curp, idClienteUnico) => {
 
 export const startCreateNewSolicitud = (producto) => {
     return async (dispatch, getState) => {
-        const createSolicitudRequest = {
-            idProduct: IDProductosUtil.getIdByName(producto),
-            sucursal: getState().sistema.sucursal,
-            sameIne: false
-        }
+        // Accept a complete request for the promoter TDC flow while keeping
+        // the existing product-name contract used by other application flows.
+        const createSolicitudRequest = typeof producto === 'object' && producto !== null
+            ? {
+                ...producto,
+                sucursal: producto.sucursal ?? getState().sistema?.sucursal,
+            }
+            : {
+                idProduct: IDProductosUtil.getIdByName(producto),
+                sucursal: getState().sistema?.sucursal,
+                sameIne: false
+            };
         try {
             const resp = await SolicitudesApi.createNewSolicitud(createSolicitudRequest);
-            dispatch(resetAuthState());
-            dispatch(setSolicitud(resp?.data));
+            if (resp?.status === 200 || resp?.status === 'OK') {
+                dispatch(resetAuthState());
+                dispatch(setSolicitud({ ...resp?.data, idSolicitud: resp?.data?.idSolicitud ?? resp?.data?.id }));
+            }
+            return resp;
         } catch (error) {
             console.error(error);
+            return { status: 500, message: error?.message || 'No se pudo crear la solicitud.' };
         }
     }
 }

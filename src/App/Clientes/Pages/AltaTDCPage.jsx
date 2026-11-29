@@ -71,9 +71,6 @@ const AltaTDCPage = () => {
             <AltaReferenciasCliente onNext={handleNext} onBack={handleBack} />
           )}
           {activeStep === 7 && (
-            <DocumentsProgress onNext={handleNext} onBack={handleBack} documents={altaTDCDocumentos} />
-          )}
-          {activeStep === 8 && (
             <EnvioSolicitudCredito onNext={handleNext} />
           )}
         </Box>
