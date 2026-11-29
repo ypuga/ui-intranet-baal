@@ -109,9 +109,19 @@ const NAVIGATION = [
 
 const PROMOTOR_CREDITOS_NAVIGATION = [
   {
+    segment: 'home',
+    title: 'Inicio',
+    icon: <DashboardIcon />,
+  },
+  {
     segment: 'clientes/solicitar/tdc',
     title: 'Solicitud de tarjeta de crédito',
     icon: <CreditCard />,
+  },
+  {
+    segment: 'ejecutivo/clientes',
+    title: 'Buscador de clientes',
+    icon: <PersonSearchIcon />,
   },
 ];
 
@@ -119,19 +129,13 @@ const demoTheme = createTheme({
   cssVariables: {
     colorSchemeSelector: 'data-toolpad-color-scheme',
   },
+  defaultColorScheme: 'light',
   colorSchemes: {
     light: {
       palette: {
         primary: { main: '#1769AA', dark: '#0E4F83', light: '#E6F2FC', contrastText: '#FFFFFF' },
         secondary: { main: '#008C83', dark: '#006B64', light: '#E0F4F1', contrastText: '#FFFFFF' },
         background: { default: '#F4F7FB', paper: '#FFFFFF' },
-      },
-    },
-    dark: {
-      palette: {
-        primary: { main: '#83BDF2', dark: '#B9DAF7', light: '#193B57', contrastText: '#102337' },
-        secondary: { main: '#69C8BB', dark: '#9ADDD4', light: '#153B38', contrastText: '#102522' },
-        background: { default: '#101923', paper: '#17232F' },
       },
     },
   },
