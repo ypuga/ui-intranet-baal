@@ -11,6 +11,7 @@ export const sucursales = [
   '292 - CENTRO TEPATITLAN DE MORELOS',
   '994 - CENTRO ARANDAS',
   '1002 - CENTRO ATOTONILCO',
+  '172 - JALOSTOTITLAN',
   '999 - ONLINE'
 ]
 

@@ -287,6 +287,21 @@ export const startDeleteSolicitud = () => {
     }   
 }
 
+export const startDeleteTramite = (idSolicitud) => {
+    return async (dispatch, getState) => {
+        try {
+            const resp = await SolicitudesApi.delteSolicitud(idSolicitud);
+            if (resp.status == 'OK') {
+                return resp;
+            } else {
+                return resp;
+            }
+        } catch (error) {
+            throw error;
+        }
+    }
+}
+
 export const startObtenerSolicitud = (idSolicitud) => {
         return async (dispatch, getState) => {
         try {

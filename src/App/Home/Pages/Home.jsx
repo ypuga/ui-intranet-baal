@@ -1,31 +1,30 @@
-import React, { useEffect } from 'react';
+import React from 'react';
+import { Box, Stack } from '@mui/material';
 import AppLayout from '../../Layout/AppLayout';
-import { Box, Typography, Paper, Grid2 } from '@mui/material';
 import SolicitudesComponent from '../Components/SolicitudesComponent';
 import CarouselHome from '../Components/CarouselHome';
 import FraseDelDia from '../Components/FraseDelDia';
 import TramitesComponents from '../Components/TramitesComponents';
 
-const Home = () => {
-
-  return (
+const Home = () => (
     <AppLayout>
-      <Grid2 container spacing={2}>
-        <Grid2 container size={16}>
-          <FraseDelDia/>
-        </Grid2>
-        <Grid2 container size={16}>
-          <CarouselHome />
-        </Grid2>
-        <Grid2 size={16}>
-          <SolicitudesComponent />
-        </Grid2>
-        <Grid2 size={16}>
-          <TramitesComponents/>
-        </Grid2>
-      </Grid2>
+        <Box
+            sx={{
+                minHeight: '100%',
+                width: '100%',
+                bgcolor: '#f4f7fb',
+                px: { xs: 1.5, sm: 2.5, lg: 4 },
+                py: { xs: 2, sm: 3 },
+            }}
+        >
+            <Stack spacing={{ xs: 2, sm: 3 }} sx={{ width: '100%', maxWidth: 1600, mx: 'auto' }}>
+                <FraseDelDia />
+                <CarouselHome />
+                <SolicitudesComponent />
+                <TramitesComponents />
+            </Stack>
+        </Box>
     </AppLayout>
-  );
-};
+);
 
 export default Home;

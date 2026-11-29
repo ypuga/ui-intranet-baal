@@ -335,17 +335,21 @@ const altaSolicitudCredito = async (idSolicitud) => {
 const delteSolicitud = async (idSolicitud) => {
     try {
         const resp = await axios.delete(`${ApiEndpoints.SOLICITUDES.DELETE_SOLICITUD}${idSolicitud}`);
+        const responseBody = resp?.data || {};
         return {
-            status: resp.status,
-            message: resp.message,
-            data: resp.data.response
+            status: responseBody.statusCode || resp.status,
+            statusCode: responseBody.statusCode,
+            message: responseBody.message || resp.statusText,
+            data: responseBody.response
         };
     } catch (error) {
         console.log("error", error);
-        const status = error.response?.status || 500;
-        const message = error.response?.data?.message || error.message || 'Error desconocido al crear la solicitud';
+        const responseBody = error.response?.data || {};
+        const status = responseBody.statusCode || error.response?.status || 500;
+        const message = responseBody.message || error.message || 'Error desconocido al eliminar la solicitud';
         return {
             status,
+            statusCode: responseBody.statusCode,
             message
         };
     }
